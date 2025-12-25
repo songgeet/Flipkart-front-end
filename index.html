@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flipkart </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- slickjs -->
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <style>
+        .img-logo {
+            height: 40px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        body {
+            padding-top: 80px;
+            background-color: #f4f4f4;
+        }
+
+        .nav-actions span {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+
+        }
+
+        .nav-actions span:hover {
+            background-color: #001eff;
+            color: white;
+        }
+
+        .search-box {
+            width: 600px;
+            border-radius: 8px;
+            background-color: #7ba8ec25;
+            border: none;
+            padding: 8px 12px;
+        }
+
+        .img-top {
+            text-decoration: none;
+        }
+
+        .imp-top p {
+            color: black;
+        }
+
+        /* for slick  */
+        .slider-wrap {
+            width: 100%;
+            position: relative;
+
+            background-color: white;
+        }
+
+        .slider-element {
+            padding: 5px;
+        }
+
+        .slider-element img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .ctrl-btn {
+            outline: none;
+            border: none;
+            background-color: white;
+            width: 30px;
+            color: black;
+            height: 50px;
+            font-weight: 600;
+            position: absolute;
+            top: calc(50% - 25px);
+        }
+
+        .prev-arrow {
+            left: 0px;
+        }
+
+        .next-arrow {
+            right: 0px;
+        }
+
+        .apple {
+            width: 100%;
+            aspect-ratio: 2/1.7;
+            object-fit: contain !important;
+        }
+
+
+        .slider-wraps {
+            position: relative;
+
+            background-color: white;
+        }
+
+        .slider-elements {
+            padding: 5px;
+        }
+
+        .slider-elements img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .ctrl-btns {
+            outline: none;
+            border: none;
+            background-color: white;
+            width: 30px;
+            color: black;
+            height: 50px;
+            font-weight: 600;
+            position: absolute;
+            top: calc(50% - 90px);
+        }
+
+        .prev-arrows {
+            left: -2px;
+        }
+
+        .next-arrows {
+            right: 8px;
+        }
+
+        .slider-elements p {
+            /* display: flex; */
+            text-align: center;
+
+        }
+
+        .apps img {
+            width: 100;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .product-card img {
+            max-height: 140px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .offer {
+            color: #1a9b3b;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .arrow {
+            width: 30px;
+            height: 30px;
+            background: #1a73e8;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .product-card img {
+            object-fit: cover;
+
+            aspect-ratio: 1/1;
+        }
+
+        .product-card div {
+            white-space: nowrap !important;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class=" col-12 bg-light px-4 py-3 d-flex align-items-center justify-content-between ">
+            <img class="img-logo col-2 col-md-1"
+                src="https://tse2.mm.bing.net/th/id/OIP.oExsv64Sg7eODQhCLfF5UgHaDU?pid=ImgDetMain" alt="Flipkart">
+            <input type="text" class="search-box d-none d-md-block" placeholder="Search for Products, Brands and More">
+            <div class="  col-8 col-md-4 d-flex align-items-center gap-4  nav-actions">
+                <span><i class="bi bi-person-circle fs-5"></i> Login</span>
+                <span><i class="bi bi-cart3 fs-5"></i> Cart</span>
+                <span><i class="bi bi-gift fs-5" onclick="click()"></i> Become a Seller</span>
+                <i class="bi bi-three-dots-vertical"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class=" d-none d-md-block  bg-light p-4">
+        <div class="d-flex justify-content-between img-top">
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/e00302d428f5c7be.png?q=100" alt="">
+                <p>Minutes</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/5f2ee7f883cdb774.png?q=100" alt="">
+                <p>Mobile and Tablets</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top ">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/ff559cb9d803d424.png?q=100" alt="">
+                <p>Fashion</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/af646c36d74c4be9.png?q=100" alt="">
+                <p>Electronics</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/e90944802d996756.jpg?q=100" alt="">
+                <p>TV & appliances</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/1788f177649e6991.png?q=100" alt="">
+                <p>Home & Furniture</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/3c647c2e0d937dc5.png?q=100" alt="">
+                <p>Flight Bookings</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/b3020c99672953b9.png?q=100" alt="">
+                <p>Beauty, Foods</p>
+            </a>
+
+            <a href="#" class="d-block text-center flex-fill imp-top">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/64/64/image/e730a834ad950bae.png?q=100" alt="">
+                <p>Grocery</p>
+            </a>
+
+        </div>
+    </div>
+    <br>
+
+
+    <div class="slider-wrap">
+        <div class="slider-elements-wrapper">
+            <div class="slider-element bg-light ">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/a64908ba9bf2fe36.jpg?q=60" alt="">
+            </div>
+            <div class="slider-element">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/1338bd4fc60390d8.jpg?q=60" alt="">
+            </div>
+            <div class="slider-element">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/e94a135f02381d3a.jpg?q=60" alt="">
+            </div>
+            <div class="slider-element">
+                <img src="https://rukminim2.flixcart.com/fk-p-flap/3240/540/image/74f0ad81e44e6e6f.jpg?q=60" alt="">
+            </div>
+
+        </div>
+        <button class="ctrl-btn prev-arrow">
+            < </button>
+                <button class="ctrl-btn next-arrow"> > </button>
+    </div>
+    <br>
+
+    <div class="container bg-light ">
+        <div class="deals row  ">
+            <div class="col-12 col-md-10 bg-white p-2">
+                <h5>Top Deals</h5>
+                <div class="slider-wraps ">
+                    <div class="slider-elements-wrappers col-12 ">
+                        <div class="slider-elements bg-light  ">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/projector/l/y/o/i9-pro-max-fhd-1080p-e03i31-10-e03i31-led-projector-egate-original-imahhsqubn4hj4jj.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Projector</p>
+                            <p>From 6990</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/kcf4lu80/speaker/mobile-tablet-speaker/h/u/f/srs-xb23-sony-original-imaftk66vjxp86h5.jpeg?q=60"
+                                class="img-fluid object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Best Selling Mobile S..</p>
+                            <p>From 499</p>
+
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/monitor/c/n/8/-original-imahf4rbgwtzquxh.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Monitors</p>
+                            <p>From 6599</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/monitor/s/k/q/-original-imahathge2dfftdg.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">monitor</p>
+                            <p>From 8279</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/point-shoot-camera/c/i/s/4k-video-compact-cameras-with-16x-digital-zoom-anti-shake-2-original-imahgpuhpgzamna2.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Top mirrorless camera</p>
+                            <p>Shop Now!</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/smartwatch/5/v/s/-original-imagxrhetgfuebnn.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Fast-track SmartWatch</p>
+                            <p>From 1399</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/l58iaa80/headphone/k/z/m/nord-buds-ce-oneplus-original-imagfyk4hyvgg6ze.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Best Truewireless H..</p>
+                            <p>Grab Now</p>
+                        </div>
+                        <div class="slider-elements">
+                            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/printer/s/8/d/-original-imafkykednshkhx5.jpeg?q=60"
+                                class="img-fluid  object-fit-cover apple" alt="">
+                            <p style="font-weight: bold;">Printers</p>
+                            <P>From 2336</P>
+                        </div>
+                    </div>
+                    <button class="ctrl-btns prev-arrows">
+                        < </button>
+                            <button class="ctrl-btns next-arrows"> > </button>
+                </div>
+
+            </div>
+
+            <div class="col-md-2 p-0 ">
+                <div class="  d-none d-md-block col-md-12 p-0">
+                    <img style="width: 100%; aspect-ratio: 3/4; object-fit: cover; "
+                        src="https://rukminim2.flixcart.com/www/540/940/promos/26/09/2023/6c3c5fe2-c236-4fa2-8d97-595e1e01da01.jpg?q=60">
+                </div>
+            </div>
+        </div>
+
+        <!-- below -->
+
+        <div class="col-12  bg-light apps">
+            <div class="row g-3 m-1">
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/76b00ca7f79b8c25.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/bbd0f624384b2368.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/7b7192e5bcaad206.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+            </div>
+
+            <div class="row g-3 m-1">
+                <div class="col-md-4 ">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/6cffa3fff32ba438.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/ab238cef85625011.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/ae9288e493e946e7.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+            </div>
+
+            <div class="row g-3 m-1">
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/49ebcb61294a66b1.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/e09de41ee78bd4d0.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+
+                <div class="col-md-4">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/1040/560/image/20b1822720e11aad.jpg?q=60"
+                        style="height:180px; width:100%; object-fit:cover;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="row ">
+
+            <!-- Home Decor -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Home Decor & Furnishing</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/blanket/h/b/m/la-blanket-solid-grey-la-blanket-solid-grey-la-verne-original-imahggfctyf3hufh.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Blankets</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/mat/c/a/g/medium-grass-door-mat-2-043-asb-original-imahgu9uzzsybgtf.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Mats</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/wall-clock/z/v/o/handpainted-peacock-wall-clock-32-5-wc-331-analog-divinecrafts-original-imahfq86hvchwxz2.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Wall Clocks</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/pillow/m/m/z/15-g-4new-uiit4-4-g-4new-uit4-goga-original-imaguhgrxxamdun4.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Pillows</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gadgets -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Best Gadgets & Appliances</span>
+
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/trimmer/1/l/p/1-10-mm-t-blade-hair-clippr-waterproof-trimmer-90-min-stainless-original-imagn9xmrjfzfkyn.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Trimmers</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/watch/2/9/9/1-watch-for-men001-fixbit-men-original-imahhjxcw323bzbp.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Wrist Watches</div>
+                            <div class="offer">Min. 90% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/speaker/smart-speaker/5/p/a/m3-portable-bluetooth-mini-speaker-dynamic-metal-sound-with-high-original-imah5ghbz6tqn68z.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Speakers</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/headphone/l/a/j/nb120-amaze-upto-50-hrs-playtime-dual-pairing-fast-charing-z2-original-imahgfaqsvhnhabr.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Neckband</div>
+                            <div class="offer">Best Picks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skincare -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Hair & Skincare Essentials</span>
+
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/hair-removal/s/a/u/100-hair-removal-spray-for-body-private-part-chest-legs-under-original-imahfkxdy2derfch.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Hair Removal</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/lipstick/r/k/s/10-lipstick-set-6-piece-shade-a-miss-rose-original-imahfpu9jfcfqvy8.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Lipstick</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/face-wash/c/d/a/300-ocean-for-men-anti-acne-pimple-skin-brightening-all-skin-original-imah5gh6hayymkfv.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Face Wash</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/face-pack/d/g/r/60-charcoal-peel-off-mask-for-deep-skin-purification-peel-off-original-imahdzpnzn3ezdfv.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Face Pack</div>
+                            <div class="offer">Top Picks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- next row -->
+    <div class="container py-4">
+        <div class="row ">
+
+
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Best Deal on the Furniture</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/shoe-rack/5/g/s/12-12-0-4-4-tier-shoe-rack-organiser-black-plastic-storage-shelf-original-imahhgjg2waymywh.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Show rack</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/collapsible-wardrobe/2/w/x/280-carbon-steel-570-1-4-eem-4-firozi-eemway-firozi-730-original-imaghtr8aghtugdf.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Collapsible wardrobes</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/home-temple/s/x/d/t1white-hoodwin-original-imah99vgphekyteg.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Home Temple</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/shopsy-baby-bed/q/n/g/cotton-child-jhula-for-1-3-year-indoor-for-kids-swing-for-kids-original-imahceaguqvvkekc.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Hammock Swings</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gadgets -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Top picks of the sell</span>
+
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/shopsy-glove/g/z/s/free-men-women-casual-winter-benny-cap-with-gloves-frugal-original-imah7rkexwabgtaa.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Riding Gloves</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/diaper/x/p/p/-original-imahe4j66x4bgsjv.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Baby Diapers</div>
+                            <div class="offer">Min. 30% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/body-pain-relief/7/4/5/100-foot-patch-detox-foot-pads-and-pain-relief-plaster-patch-10-original-imahc697s7yuy8vn.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Body Pain Relief</div>
+                            <div class="offer">Min. 50% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/shopsy-vehicle-light-bulb/s/0/u/12-bikes-scooty-rgb-dash-light-motorbike-led-12-v-33-w-universal-original-imah7n8hwrdhxrnp.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Vehicle Light Bulbs</div>
+                            <div class="offer">Best Picks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skincare -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="section-title">Fashions Top Delas</span>
+
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/shoe/d/b/x/6-biss-2031-blu-wht-40-bruton-blue-original-imahczyufwkmpeyq.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Mens Sports Shoes</div>
+                            <div class="offer">Min. 70% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/slipper-flip-flop/4/i/c/8-eagle-f-b-black-06-cloker-black-original-imahgphm8hznjvdg.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Mens Slippers &Flip Flo..</div>
+                            <div class="offer">Min. 70% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/bag/t/0/e/53-travel-for-outdoor-sport-hikiing-bag-30-smartlook-75-26-5-original-imahgz6mgjg6uqs4.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Laptop Bags</div>
+                            <div class="offer">Min. 70% Off</div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="product-card">
+                            <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/face-pack/d/g/r/60-charcoal-peel-off-mask-for-deep-skin-purification-peel-off-original-imahdzpnzn3ezdfv.jpeg?q=60"
+                                class="img-fluid">
+                            <div>Wrist Watches</div>
+                            <div class="offer">TMin. 90% Off</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script>
+        $('.slider-elements-wrapper').slick(
+            {
+                infinite: false,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 2000,
+                prevArrow: $('.prev-arrow'),
+                nextArrow: $('.next-arrow'),
+
+            }
+        );
+    </script>
+    <script>
+        $('.slider-elements-wrappers').slick(
+            {
+                infinite: false,
+                slidesToShow: 5,
+                slidesToScroll: 1,
+                prevArrow: $('.prev-arrows'),
+                nextArrow: $('.next-arrows'),
+                responsive: [
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 5,
+                            slidesToScroll: 1,
+                            infinite: true,
+                            dots: true
+                        }
+                    },
+                    {
+                        breakpoint: 600,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 1,
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1,
+                        }
+                    }
+                ]
+            }
+        );
+
+        $('.slider-elements-wrappers').on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+            console.log(currentSlide, nextSlide);
+            if (nextSlide == 0) {
+                $('.prev-arrows').addClass('d-none');
+            } else {
+                $('.prev-arrows').removeClass('d-none');
+
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
